@@ -1,0 +1,30 @@
+name: extract-project
+on:
+  push:
+    paths:
+      - '*.zip'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract project files
+        run: |
+          set -e
+          ZIP=$(ls *.zip | head -1)
+          echo "zip: $ZIP"
+          rm -rf /tmp/x && mkdir -p /tmp/x
+          unzip -q "$ZIP" -d /tmp/x
+          SRC=/tmp/x
+          if [ -d /tmp/x/hardware-builder ]; then SRC=/tmp/x/hardware-builder; fi
+          echo "src: $SRC"
+          cp -a "$SRC"/. .
+          rm -f "$ZIP"
+          ls -la
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Hardware Builder project files" || echo "nothing to commit"
+          git push
