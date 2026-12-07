@@ -1,0 +1,225 @@
+/* الأساس: ألوان وخطوط ومقاسات الصفحة. */
+:root {
+    --ds-page: #fdfcfb;
+    --ds-surface: #ffffff;
+    --ds-ink: #4d3533;
+    --ds-ink-2: rgba(77, 53, 51, 0.7);
+    --ds-ink-3: rgba(77, 53, 51, 0.5);
+    --ds-ink-4: rgba(77, 53, 51, 0.2);
+    --ds-hairline: rgba(77, 53, 51, 0.1);
+    --ds-teal: #73a89a;
+    --ds-red: #ed313e;
+    --ds-raised: #f6f5f3;
+    --ds-sand: #f2efe9;
+    --ds-radius: 12px;
+    --ds-radius-compact: 8px;
+    --ds-font-text: "Segoe UI", -apple-system, "Helvetica Neue", "Noto Sans Arabic", "Cairo", Arial, sans-serif;
+    --ds-font-display: "Segoe UI", -apple-system, "Helvetica Neue", "Noto Sans Arabic", "Cairo", Arial, sans-serif;
+    --ds-control: 44px;
+    --ds-control-compact: 32px;
+    --file-pad-x: 20px;
+    --file-text: 17px;
+    --file-small: 13px;
+    --file-label-col: minmax(96px, 200px);
+    color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: var(--ds-font-text);
+    color: var(--ds-ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------------ */
+/* الكارت                                                              */
+/* ------------------------------------------------------------------ */
+
+.file-card {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px var(--file-pad-x) 48px;
+    background: var(--ds-page);
+    color: var(--ds-ink);
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    font-size: var(--file-text);
+    font-weight: 400;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.file-header { display: flex; flex-direction: column; gap: 12px; }
+
+.file-title {
+    margin: 0;
+    font-family: var(--ds-font-display);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+.file-fact-line { margin: 8px 0 0; color: var(--ds-ink-2); font-size: 14px; }
+.file-fact-line.is-known { color: var(--ds-teal); }
+
+.file-intro { margin: 12px 0 0; color: var(--ds-ink-2); line-height: 1.7; text-wrap: pretty; }
+
+.file-group { display: flex; flex-direction: column; gap: 14px; }
+
+.file-group-label { margin: 0; font-size: 12px; letter-spacing: 0.06em; color: var(--ds-ink-3); }
+
+.file-group-heading {
+    margin: 0;
+    font-family: var(--ds-font-display);
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.25;
+}
+
+.file-closing { margin: 0; color: var(--ds-ink-2); font-size: 14px; line-height: 1.7; max-width: 72ch; }
+
+/* ------------------------------------------------------------------ */
+/* نص                                                                 */
+/* ------------------------------------------------------------------ */
+
+.file-p { margin: 0; }
+.file-heading h3 { margin: 0; font-size: 17px; font-weight: 600; }
+
+.file-bullets { margin: 0; padding-inline-start: 20px; list-style: disc; display: flex; flex-direction: column; gap: 6px; }
+.file-bullets li { padding-inline-start: 2px; }
+
+.file-key {
+    margin: 0;
+    padding-inline-start: 14px;
+    border-inline-start: 3px solid var(--ds-teal);
+    font-weight: 600;
+}
+
+.file-caption { margin: 0; color: var(--ds-ink-2); font-size: var(--file-small); line-height: 1.6; text-wrap: pretty; }
+
+.file-callout {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border-radius: var(--ds-radius-compact);
+    background: var(--ds-raised);
+    text-wrap: pretty;
+}
+.file-callout.is-warning { background: var(--ds-sand); border: 1px solid var(--ds-hairline); }
+.file-callout.is-danger { background: #fdecec; border: 1px solid rgba(237, 49, 62, 0.3); }
+.file-callout-title { margin: 0; font-weight: 600; }
+.file-callout-body { display: flex; flex-direction: column; gap: 8px; }
+
+/* ------------------------------------------------------------------ */
+/* قوايم                                                              */
+/* ------------------------------------------------------------------ */
+
+.file-rows { display: flex; flex-direction: column; }
+
+.file-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ds-hairline);
+}
+
+.file-row-n { color: var(--ds-ink-3); font-size: 13px; min-width: 18px; }
+
+.file-row-main { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.file-row-name { font-weight: 600; }
+.file-row-detail { color: var(--ds-ink-2); font-size: 14px; }
+
+.file-row-value { flex: 0 0 auto; font-weight: 600; color: var(--ds-ink-2); text-align: end; }
+.file-row-value.is-known { color: var(--ds-teal); }
+
+.file-facts { display: flex; flex-direction: column; margin: 0; }
+.file-fact { display: grid; grid-template-columns: var(--file-label-col) minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--ds-hairline); }
+.file-fact dt { margin: 0; color: var(--ds-ink-2); }
+.file-fact dd { margin: 0; font-weight: 600; }
+.file-fact dd.is-known { color: var(--ds-teal); }
+
+/* ------------------------------------------------------------------ */
+/* أدوات                                                              */
+/* ------------------------------------------------------------------ */
+
+.file-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--ds-control);
+    padding: 0 16px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: var(--ds-radius-compact);
+    background: var(--ds-surface);
+    color: var(--ds-ink);
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.2;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.file-button.is-compact { min-height: var(--ds-control-compact); padding: 0 12px; font-size: 14px; }
+.file-button:hover:not(:disabled) { background: var(--ds-raised); }
+.file-button.is-primary { background: var(--ds-ink); border-color: var(--ds-ink); color: #fff; }
+.file-button.is-primary:hover:not(:disabled) { background: #3a2624; }
+.file-button.is-selected { border-color: var(--ds-teal); box-shadow: inset 0 0 0 1px var(--ds-teal); color: var(--ds-ink); }
+.file-button:disabled { opacity: 0.45; cursor: not-allowed; }
+.file-button:focus-visible { outline: 2px solid var(--ds-teal); outline-offset: 2px; }
+
+.file-control { display: flex; flex-direction: column; gap: 8px; }
+.file-control-label { font-size: 13px; color: var(--ds-ink-2); }
+
+.file-field {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--ds-control);
+    padding: 0 14px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: var(--ds-radius-compact);
+    background: var(--ds-surface);
+    color: var(--ds-ink);
+    font: inherit;
+    font-size: 16px;
+    outline: none;
+}
+.file-field:focus { border-color: var(--ds-teal); }
+
+.file-choice { display: flex; flex-direction: column; gap: 8px; }
+.file-choice-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ------------------------------------------------------------------ */
+/* رسوم                                                               */
+/* ------------------------------------------------------------------ */
+
+.file-chart { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.file-chart-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ds-ink-2); }
+.file-chart-readout { font-weight: 600; color: var(--ds-ink); }
+
+.file-line-plot { width: 100%; height: auto; display: block; }
+.file-chart-grid { stroke: var(--ds-hairline); stroke-width: 1; }
+.file-chart-tick { fill: var(--ds-ink-3); font-size: 11px; font-family: var(--ds-font-text); }
+.file-chart-line { fill: none; stroke: var(--ds-teal); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.file-chart-dot { fill: var(--ds-teal); }
+
+.file-bars { display: flex; flex-direction: column; gap: 6px; }
+.file-bar { display: grid; grid-template-columns: minmax(72px, 132px) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 13px; }
+.file-bar-label { color: var(--ds-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-bar-track { height: 10px; border-radius: 999px; background: var(--ds-raised); overflow: hidden; }
+.file-bar-fill { display: block; height: 100%; border-radius: 999px; background: var(--ds-teal); }
+.file-bar-value { color: var(--ds-ink); font-weight: 600; }
+
+@media (min-width: 768px) {
+    :root { --file-pad-x: 40px; }
+    .file-card { padding-top: 40px; gap: 48px; }
+    .file-title { font-size: 34px; }
+    .file-group-heading { font-size: 24px; }
+}

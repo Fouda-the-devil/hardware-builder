@@ -1,0 +1,20 @@
+# مكتبات
+node_modules/
+
+# مخرجات بناء مش مستخدمة
+dist/
+
+# أسرار وملفات بيئة محلية
+.env
+.env.local
+.env.*.local
+
+# نظام التشغيل والمحرر
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# لوجات
+*.log
+npm-debug.log*
